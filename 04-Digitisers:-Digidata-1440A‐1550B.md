@@ -4,7 +4,7 @@ The Molecular Devices Digidata 1440A - 1550B range of interfaces consists of sel
 
 **Software Installation**
 
-WinEDR uses Molecular Device's software libraries (AxDD1550.DLL, AxDD1550B.DLL or AxDD1550A.DLL) and device drivers for the Digidata 1440-1550 Series installed with the **PCLAMP 10.7.0** (or earlier) software package. _(NOTE. Currently (Jan 2026) WinEDR is incompatible with the PCLAMP 11 and later Digidata drivers, resulting in program crashes and failure to detect the Digidata device.)_
+WinWCP uses Molecular Device's software libraries (AxDD1550.DLL, AxDD1550B.DLL or AxDD1550A.DLL) and device drivers for the Digidata 1440-1550 Series installed with the **PCLAMP 10.7.0** (or earlier) software package. _(NOTE. Currently (Jan 2026) WinEDR is incompatible with the PCLAMP 11 and later Digidata drivers, resulting in program crashes and failure to detect the Digidata device.)_
 
 1) Download the installation file for PCLAMP 10.7.0 from 
 
@@ -18,7 +18,7 @@ https://support.moleculardevices.com/s/article/Axon-pCLAMP-10-Electrophysiology-
 
 5) Attach the Digidata interface unit to a USB port and turn it on.
 
-6) Run WinEDR and select Setup > Laboratory Interface from the main menu to open the Laboratory Interface Setup dialog box. Then select your Digidata device from the Laboratory Interface list: Molecular Devices Digidata 1440, Molecular Devices Digidata 1550B, etc.
+6) Run WinWCP and select **Setup > Laboratory Interface** from the main menu to open the Laboratory Interface Setup dialog box. Then select your Digidata device from the Laboratory Interface list: Molecular Devices Digidata 1440, Molecular Devices Digidata 1550B, etc.
 
 <img width="434" height="167" alt="Image" src="https://github.com/user-attachments/assets/4f4cc8d4-ed72-4e7d-a339-7daf4eaeaa94" />
 
