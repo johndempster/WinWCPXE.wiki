@@ -6,7 +6,7 @@ The CED 1401 series consists of an external microprocessor-controlled programmab
 
 **Software installation**
 
-Before WinEDR can use these interface units, the CED 1401 device driver (CED1401.SYS), support library (USE1432.DLL), and a number of 1401 command files  stored in the directory \1401 must be installed on the computer. The installation procedure is as following, but see CED documentation for details.
+Before WinWCP use these interface units, the CED 1401 device driver (CED1401.SYS), support library (USE1432.DLL), and a number of 1401 command files  stored in the directory \1401 must be installed on the computer. The installation procedure is as following, but see CED documentation for details.
 
 1) Install the CED interface card in a PC expansion slot and attach it to the CED 1401 via the ribbon cable supplied or attach to USB port for USB versions.
 
@@ -14,7 +14,7 @@ Before WinEDR can use these interface units, the CED 1401 device driver (CED1401
 
 3) Ensure that the CED 1401 is switched on, and then reboot your computer.
 
-4) Select **Setup > Laboratory Interface** from the WinEDR main menu. If you have a CED 1401 with standard analog ±5V output voltage range, select **CED 1401 (16bit)(5V)** from the list of laboratory interface options. If you have a CED 1401 with a ±10V output voltage range, select **CED 1401 (16bit)(10V)**.
+4) Select **Setup > Laboratory Interface** from the WinWCP main menu. If you have a CED 1401 with standard analog ±5V output voltage range, select **CED 1401 (16bit)(5V)** from the list of laboratory interface options. If you have a CED 1401 with a ±10V output voltage range, select **CED 1401 (16bit)(10V)**.
 
 <img width="339" height="193" alt="Image" src="https://github.com/user-attachments/assets/76a7efeb-5ced-4eef-8bde-64aaa9405a55" />
 
@@ -22,7 +22,7 @@ Before WinEDR can use these interface units, the CED 1401 device driver (CED1401
 
 <img width="687" height="892" alt="Image" src="https://github.com/user-attachments/assets/845328b6-6066-44b0-a966-0d1d6d5dd821" />
 
-Note.1 Standard CED 1401 Only. Events Inputs 2, 3, and 4 must be connected together and connected to DAC Output 2, to synchronise A/D sampling, D/A waveform generation and digital pulse output for WinEDR’s Seal Test option and recording with stimulus pulse protocols.
+Note.1 Standard CED 1401 Only. Events Inputs 2, 3, and 4 must be connected together and connected to DAC Output 2, to synchronise A/D sampling, D/A waveform generation and digital pulse output for WinWCP’s Seal Test option and recording with stimulus pulse protocols.
 
 Note 2. A TTL pulse on the Ext. Sweep Trigger input triggers the start of a recording sweep when Ext Trigger sweep trigger mode has been selected.
 
@@ -30,13 +30,13 @@ Note 3. An active-high TTL pulse on the Ext. Stimulus Trigger input triggers th
 
 **Troubleshooting tips**
 
-Verify that the CED 1401 is working correctly, before investigating problems using WinEDR. Use the TRY1401W program to test the CED 1401.
+Verify that the CED 1401 is working correctly, before investigating problems using WinWCP. Use the TRY1401W program to test the CED 1401.
 
-WinEDR uses the commands, ADCMEMI.CMD, MEMDACI.CMD and DIGTIM.CMD with the CED 1401; ADCMEM.GXC, MEMDAC.GXC and DIGTIM.GXC with the CED 1401-plus; and ADCMEM.ARM, MEMDAC.ARM and DIGTIM.ARM with the CED Micro-1401. All three commands must be available within the \1401 directory.
+WinWCP uses the commands, ADCMEMI.CMD, MEMDACI.CMD and DIGTIM.CMD with the CED 1401; ADCMEM.GXC, MEMDAC.GXC and DIGTIM.GXC with the CED 1401-plus; and ADCMEM.ARM, MEMDAC.ARM and DIGTIM.ARM with the CED Micro-1401. All three commands must be available within the \1401 directory.
 
-**Power 1401** The digital pattern output command DIGTIM appears to behave differently on different versions of the Power 1401 resulting in the the digital output waveforms in a WinEDR stimulus protocol being produced incorrectly (On/Off levels are inverted and pulse durations are incorrect). This problem can be corrected by setting the CEDPOWER1401DIGTIMCOUNTSHIFT entry in the WinEDR lab interface.xml file in c:\WinEDR to 0.
+**Power 1401** The digital pattern output command DIGTIM appears to behave differently on different versions of the Power 1401 resulting in the the digital output waveforms in a WinWCP stimulus protocol being produced incorrectly (On/Off levels are inverted and pulse durations are incorrect). This problem can be corrected by setting the CEDPOWER1401DIGTIMCOUNTSHIFT entry in the WinWCP lab interface.xml file in c:\WinWCP to 0.
 
-Stop the WinEDR program (if it is running) and open the file c:\WinEDR\lab interface.xml with the Notepad text editor and search for the entry:
+Stop the WinWCP program (if it is running) and open the file c:\WinWCP\lab interface.xml with the Notepad text editor and search for the entry:
 
 CEDPOWER1401DIGTIMCOUNTSHIFT>1</CEDPOWER1401DIGTIMCOUNTSHIFT
 
@@ -46,7 +46,7 @@ CEDPOWER1401DIGTIMCOUNTSHIFT>0</CEDPOWER1401DIGTIMCOUNTSHIFT
 
 and save the file.
 
-**Standard CED 1401** The performance of the original CED 1401 interface unit is very limited compared to later models. The number of samples/record is limited to a total of 8192 and the achievable sampling rate when stimulus pulses are being generated is limited to a maximum of around 20 kHz divided by the number of channels. In some circumstances, the sampling rate set by WinEDR can exceed the capabilities of the standard 1401, resulting in samples between mixed up between channels. This problem can be resolved by reducing the number of samples per record or by increasing the duration of the recording sweep. The CED 1401 ISA card default I/O port addresses are at 300H. Check that these do not conflict with other cards within the computer. The CED 1401 also makes use of DMA channel 1 and an IRQ channel (IRQ2). These may also conflict with other cards. Some standard 1401 appear to fail the DMA (direct memory access) test in TRY1401W and this also causes problems when running WinEDR. If this error occurs, disable the DMA channel, by clicking on the CED 1401 icon within the Windows Control Panel and un-checking the Enable DMA transfers check box.
+**Standard CED 1401** The performance of the original CED 1401 interface unit is very limited compared to later models. The number of samples/record is limited to a total of 8192 and the achievable sampling rate when stimulus pulses are being generated is limited to a maximum of around 20 kHz divided by the number of channels. In some circumstances, the sampling rate set by WinWCP can exceed the capabilities of the standard 1401, resulting in samples between mixed up between channels. This problem can be resolved by reducing the number of samples per record or by increasing the duration of the recording sweep. The CED 1401 ISA card default I/O port addresses are at 300H. Check that these do not conflict with other cards within the computer. The CED 1401 also makes use of DMA channel 1 and an IRQ channel (IRQ2). These may also conflict with other cards. Some standard 1401 appear to fail the DMA (direct memory access) test in TRY1401W and this also causes problems when running WinWCP. If this error occurs, disable the DMA channel, by clicking on the CED 1401 icon within the Windows Control Panel and un-checking the Enable DMA transfers check box.
 
 ## Digidata 1440A-1550B
 
@@ -56,7 +56,7 @@ The Molecular Devices Digidata 1440A - 1550B range of interfaces consists of sel
 
 **Software Installation**
 
-WinEDR uses Molecular Device's software libraries (AxDD1550.DLL, AxDD1550B.DLL or AxDD1550A.DLL) and device drivers for the Digidata 1440-1550 Series installed with the **PCLAMP 10.7.0** (or earlier) software package. _(NOTE. Currently (Jan 2026) WinEDR is incompatible with the PCLAMP 11 and later Digidata drivers, resulting in program crashes and failure to detect the Digidata device.)_
+WinWCP uses Molecular Device's software libraries (AxDD1550.DLL, AxDD1550B.DLL or AxDD1550A.DLL) and device drivers for the Digidata 1440-1550 Series installed with the **PCLAMP 10.7.0** (or earlier) software package. _(NOTE. Currently (Jan 2026) WinWCP is incompatible with the PCLAMP 11 and later Digidata drivers, resulting in program crashes and failure to detect the Digidata device.)_
 
 1) Download the installation file for PCLAMP 10.7.0 from 
 
@@ -70,7 +70,7 @@ https://support.moleculardevices.com/s/article/Axon-pCLAMP-10-Electrophysiology-
 
 5) Attach the Digidata interface unit to a USB port and turn it on.
 
-6) Run WinEDR and select Setup > Laboratory Interface from the main menu to open the Laboratory Interface Setup dialog box. Then select your Digidata device from the Laboratory Interface list: Molecular Devices Digidata 1440, Molecular Devices Digidata 1550B, etc.
+6) Run WinWCP and select Setup > Laboratory Interface from the main menu to open the Laboratory Interface Setup dialog box. Then select your Digidata device from the Laboratory Interface list: Molecular Devices Digidata 1440, Molecular Devices Digidata 1550B, etc.
 
 <img width="434" height="167" alt="Image" src="https://github.com/user-attachments/assets/4f4cc8d4-ed72-4e7d-a339-7daf4eaeaa94" />
 
@@ -84,7 +84,7 @@ Signal input and output connections are made via the BNC sockets on the front of
 
 a) The HumSilencer feature of the Digidata 1550A and B is not currently supported by WinEDR
 
-b) When a recording is sweep manually terminated (by the user clicking the Stop button in the Record to Disk window) while WinEDR is waiting for an external START trigger pulse in the Ext Triggered recording mode, an additional trigger pulse must be applied to the Digidata START input to terminate recording.
+b) When a recording is sweep manually terminated (by the user clicking the Stop button in the Record to Disk window) while WinWCP is waiting for an external START trigger pulse in the Ext Triggered recording mode, an additional trigger pulse must be applied to the Digidata START input to terminate recording.
 
 c) Support for analog input channel re-mapping (in the AI Ch. column of the Input Channels table in the Input Channels & Amplifier Setup dialog box) is limited. Recording channels can only be remapped to HIGHER analog input numbers. 
 
@@ -102,9 +102,9 @@ https://www.heka.com/downloads/downloads_main.html#down_pca
 
 and download the **Drivers March 2014** zip file. Unzip the files to a folder then follow the instructions in **m_driverinstaller.pdf** file to install the drivers for your digitiser or patch clamp.
 
-3) If you have an EPC-9 or EPC-10 patch clamp locate the calibration files SCALE-nnnnn.EPC and CFAST-nnnnn.EPC (where nnnn is your patch clamp serial number) and copy them to the WinEDR program folder (c:\program files\WinEDR).
+3) If you have an EPC-9 or EPC-10 patch clamp locate the calibration files SCALE-nnnnn.EPC and CFAST-nnnnn.EPC (where nnnn is your patch clamp serial number) and copy them to the WinWCP program folder (c:\program files\WinWCP).
 
-4) Run WinEDR and select from the main menu **Setup > Laboratory Interface** to open the Laboratory Interface Setup dialog box. Then select your device from the list (Heka EPC-10, Heka EPC-10plus, Heka EPC-10-USB, Heka EPC-9, Heka ITC-16,  Heka ITC-18, Heka ITC-1600, Heka LIH-88).
+4) Run WinWCP and select from the main menu **Setup > Laboratory Interface** to open the Laboratory Interface Setup dialog box. Then select your device from the list (Heka EPC-10, Heka EPC-10plus, Heka EPC-10-USB, Heka EPC-9, Heka ITC-16,  Heka ITC-18, Heka ITC-1600, Heka LIH-88).
 
 <img width="418" height="151" alt="Image" src="https://github.com/user-attachments/assets/9cbaf97f-5c67-4569-9423-912d10c34f64" />
 
@@ -122,7 +122,7 @@ Note 1. An active-high TTL pulse on this input triggers the start of a stimulus 
 
 National Instruments Inc. (www.ni.com)
 
-WinEDR is compatible with most National Instruments multifunction data acquisition cards or devices, including M, X, and E series cards. The USB-6341-BNC device is currently recommended. The National Instruments NIDAQ-MX device drivers must be installed before WinEDR can use the interface card. 
+WinEDR is compatible with most National Instruments multifunction data acquisition cards or devices, including M, X, and E series cards. The USB-6341-BNC device is currently recommended. The National Instruments NIDAQ-MX device drivers must be installed before WinWCP can use the interface card. 
 
 Software installation
 
@@ -138,7 +138,7 @@ and click DOWNLOAD to download and install the drivers.
 
 Right-click over the device and select **Self Test** to check that the device is functioning correctly. 
 
-3) Select **Setup > Laboratory Interface** from the WinEDR main menu to open the Laboratory Interface Setup dialog box then select National Instruments (NIDAQ-MX) from the list of labo0ratory interface options. Select the device number of the card listed in the NI Devices & Interfaces list from the Device list (usually Dev1 if only one card is installed).
+3) Select **Setup > Laboratory Interface** from the WinWCP main menu to open the Laboratory Interface Setup dialog box then select National Instruments (NIDAQ-MX) from the list of labo0ratory interface options. Select the device number of the card listed in the NI Devices & Interfaces list from the Device list (usually Dev1 if only one card is installed).
 
 <img width="341" height="191" alt="Image" src="https://github.com/user-attachments/assets/c2ca2655-8d10-47bf-b51f-7812f790de11" />
 
@@ -173,7 +173,7 @@ The Tecella Pico is a single-channel USB based computer controlled patch clamp/d
 https://www.tecella.com/download.html
 
 
-2) Select **Setup > Laboratory Interface** from WinEDR's main menu to open the Laboratory Interface Setup dialog box then select **Tecella Triton/Triton+/Pico** from the laboratory interface options list.
+2) Select **Setup > Laboratory Interface** from WinWCP's main menu to open the Laboratory Interface Setup dialog box then select **Tecella Triton/Triton+/Pico** from the laboratory interface options list.
 
 <img width="368" height="195" alt="Image" src="https://github.com/user-attachments/assets/765f463e-fdd6-43fc-aca5-c718fa62f2a2" />
 
@@ -182,7 +182,7 @@ https://www.tecella.com/download.html
 
 
 
-Note. WinEDR also supports the Triton and Triton-plus multichannel patch clamps using the Triton/Flex **64 Bit Drivers**.
+Note. WinWCP also supports the Triton and Triton-plus multichannel patch clamps using the Triton/Flex **64 Bit Drivers**.
 
 Axon Instruments Inc. (now owned by Molecular Devices, www.moleculardevices.com)
 
@@ -192,7 +192,7 @@ The Digidata 1320 Series (1320A, 1322) interfaces consist of self-contained, mai
 
 **Software Installation**
 
-WinEDR uses Axon’s standard software library (AxDD132x.DLL) for the Digidata 1320 Series. Details for steps (1)-(5) can be found in Axon’s Digidata 1320 Series Operator’s Manual.
+WinWCP uses Axon’s standard software library (AxDD132x.DLL) for the Digidata 1320 Series. Details for steps (1)-(5) can be found in Axon’s Digidata 1320 Series Operator’s Manual.
 
 ## Axon 1322A
 
